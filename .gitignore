@@ -1,0 +1,59 @@
+﻿# Flutter/Dart
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.fvm/
+.history/
+
+# Android
+android/app/build/
+android/build/
+android/local.properties
+android/key.properties
+**/*.keystore
+**/*.jks
+android/app/google-services.json
+android/app/debug.keystore
+
+# iOS
+ios/Flutter/Flutter.podspec
+ios/Flutter/Generated.xcconfig
+ios/Pods/
+ios/.symlinks/
+ios/build/
+ios/Runner/GoogleService-Info.plist
+
+# Firebase/Secrets
+google-services.json
+GoogleService-Info.plist
+firebase_app_id_file.json
+.env
+.env.*
+secrets.json
+config.json
+api_keys.json
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Coverage
+coverage/
+lcov.info
+
+# Temporary files
+*.log
+*.tmp
+*.temp
