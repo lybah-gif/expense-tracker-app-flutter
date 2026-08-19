@@ -1,73 +1,106 @@
 # Penny Bloom 🌸
 
-Penny Bloom is a modern, intuitive, and psychology-driven personal finance management application built with Flutter and Firebase. It empowers users to track their income, manage expenses, set budgets, and achieve savings goals with a beautiful, peach-and-cream aesthetic.
+[![Flutter](https://img.shields.io/badge/Flutter-v3.10.7-blue.svg)](https://flutter.dev/)
+[![Firebase](https://img.shields.io/badge/Firebase-Backend-orange.svg)](https://firebase.google.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+**Penny Bloom** is a modern, intuitive, and psychology-driven personal finance management application built with Flutter and Firebase. It empowers users to track their income, manage expenses, set budgets, and achieve savings goals with a beautiful, peach-and-cream aesthetic designed to reduce financial stress.
+
+---
 
 ## ✨ Features
 
 ### 💰 Transaction Management
-- **Psychology-Driven Entry**: Separate Green (+) and Red (-) buttons for intuitive Income and Expense logging.
-- **Full CRUD Support**: Add, Edit, and Delete transactions with ease.
-- **PKR Currency**: All financial data is displayed in Pakistan Rupees (Rs).
-- **Categorization**: Group your spending into categories like Food, Transport, Shopping, and more.
+- **Psychology-Driven Entry**: Dedicated Income and Expense logging buttons for intuitive tracking.
+- **Full CRUD Support**: Add, view, edit, and delete transactions.
+- **PKR Currency Support**: Default support for Pakistan Rupees (Rs).
+- **Categorization**: Organize spending into predefined categories like Food, Transport, Shopping, etc.
 
 ### 📊 Dashboard & Analytics
-- **At-a-Glance Summary**: View your Total Balance, Monthly Income, Expenses, and total Savings in a 2x2 grid.
-- **Spending Analysis**: Interactive donut chart with category-wise breakdown and percentage indicators.
-- **Monthly Filtering**: Integrated calendar to view and analyze financial data for specific months.
+- **Financial Summary**: 2x2 grid displaying Total Balance, Monthly Income, Expenses, and total Savings.
+- **Spending Analysis**: Interactive donut charts providing category-wise breakdowns.
+- **Monthly Filtering**: Calendar integration to analyze data for specific time periods.
 
 ### 🎯 Budgeting & Goals
-- **Category Budgets**: Set and edit monthly spending limits for different categories.
-- **Savings Goals**: Create goals (e.g., "Vacation", "New Car") and track progress with visual progress bars.
-- **Savings Tracking**: Manually add savings to specific goals to see your progress update in real-time.
+- **Budget Tracking**: Set and monitor monthly spending limits for various categories.
+- **Savings Goals**: Create visual goals (e.g., "Emergency Fund", "Vacation") and track progress in real-time.
 
 ### 📈 Financial Reports
-- **Visual Insights**: Detailed pie charts for spending patterns and bar graphs for Income vs. Expense comparisons.
-- **Time-Based Filtering**: Filter reports by "This Week" or "This Month".
+- **Visual Insights**: Detailed pie charts and bar graphs for comprehensive spending pattern analysis.
+- **Flexible Filtering**: View reports for specific weeks, months, or custom ranges.
 
-### 🔐 Security & Profile
-- **Firebase Authentication**: Secure login and sign-up flow.
-- **Persistent Login**: Stay logged in even after closing the app.
-- **User Profile**: Customize your profile with your name and phone number.
+### 🔐 Security & User Management
+- **Firebase Authentication**: Secure sign-up/login flow.
+- **Profile Customization**: Manage personal details and profile information.
+- **Data Persistence**: Real-time synchronization with Cloud Firestore.
+
+---
+
+## 🏗️ Project Architecture
+
+The project follows the **MVVM (Model-View-ViewModel)** architectural pattern to ensure separation of concerns, scalability, and maintainability.
+
+- **Models**: Data classes representing Transactions, Users, Budgets, and Goals.
+- **Views (Screens)**: UI components built with Jetpack Compose-like declarative Flutter widgets.
+- **ViewModels**: Business logic and state management using the **Provider** package.
+- **Services**: Abstracted data handling for Firebase and local storage.
+
+### Folder Structure
+```text
+lib/
+├── models/         # Data models
+├── screens/        # UI Screens (organized by feature)
+├── services/       # Firebase and other external services
+├── viewmodels/     # State management logic (Provider)
+├── utils/          # Constants, themes, and helper functions
+├── widgets/        # Reusable UI components
+└── main.dart       # Application entry point
+```
+
+---
 
 ## 🛠️ Tech Stack
 
-- **Framework**: [Flutter](https://flutter.dev/)
-- **Backend**: [Firebase](https://firebase.google.com/) (Authentication & Cloud Firestore)
+- **Frontend**: [Flutter](https://flutter.dev/) (Dart)
+- **Backend**: [Firebase Auth](https://firebase.google.com/products/auth), [Cloud Firestore](https://firebase.google.com/products/firestore)
 - **State Management**: [Provider](https://pub.dev/packages/provider)
-- **Charts**: [fl_chart](https://pub.dev/packages/fl_chart)
-- **Utilities**: `intl`, `image_picker`
+- **Data Visualization**: [fl_chart](https://pub.dev/packages/fl_chart)
+- **Utils**: `intl`, `image_picker`, `firebase_core`
+
+---
 
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Flutter SDK installed.
-- Android Studio / VS Code.
-- A Firebase project set up.
+- [Flutter SDK](https://docs.flutter.dev/get-started/install) installed.
+- Android Studio / VS Code with Flutter extensions.
+- A Firebase project created in the [Firebase Console](https://console.firebase.google.com/).
 
-### Setup
+### Installation
 1. **Clone the repository**:
    ```bash
    git clone https://github.com/yourusername/penny_bloom2.git
+   cd penny_bloom2
    ```
-2. **Install dependencies**:
+
+2. **Setup Firebase**:
+   - Download `google-services.json` from Firebase and place it in `android/app/`.
+   - Download `GoogleService-Info.plist` and place it in `ios/Runner/`.
+
+3. **Install Dependencies**:
    ```bash
    flutter pub get
    ```
-3. **Firebase Configuration**:
-   - Place your `google-services.json` in `android/app/`.
-   - Ensure Firestore rules are set to allow authenticated users access to their own data:
-     ```javascript
-     match /users/{userId}/{document=**} {
-       allow read, write: if request.auth != null && request.auth.uid == userId;
-     }
-     ```
-4. **Run the app**:
+
+4. **Run the Application**:
    ```bash
    flutter run
    ```
 
-## 🎨 Design Inspiration
-The UI is inspired by modern fintech aesthetics, focusing on soft pastel colors (Peach, Mint, Rose) to reduce financial stress and provide a delightful user experience.
+---
+
+## 🎨 Design System
+The UI focuses on soft pastel colors (Peach, Mint, Rose) to create a calming environment for financial planning. Theme constants can be found in `lib/utils/app_theme.dart`.
 
 ## 📄 License
-This project is licensed under the MIT License - see the LICENSE file for details.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

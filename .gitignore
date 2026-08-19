@@ -8,6 +8,9 @@ build/
 .flutter-plugins-dependencies
 .fvm/
 .history/
+*.i18n.dart
+*.g.dart
+*.freezed.dart
 
 # Android
 android/app/build/
@@ -18,14 +21,47 @@ android/key.properties
 **/*.jks
 android/app/google-services.json
 android/app/debug.keystore
+android/app/release.keystore
+android/app/src/main/res/values/google-services.xml
 
 # iOS
 ios/Flutter/Flutter.podspec
 ios/Flutter/Generated.xcconfig
+ios/Flutter/flutter_export_environment.sh
+ios/Flutter/App.framework
+ios/Flutter/App.podspec
 ios/Pods/
 ios/.symlinks/
 ios/build/
 ios/Runner/GoogleService-Info.plist
+ios/Runner/GeneratedPluginRegistrant.h
+ios/Runner/GeneratedPluginRegistrant.m
+*.lock
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+*.pbxuser
+xcuserdata/
+
+# macOS
+macos/Flutter/ephemeral/
+macos/Pods/
+macos/.symlinks/
+macos/build/
+macos/Runner/GoogleService-Info.plist
+
+# Linux
+linux/flutter/ephemeral/
+linux/build/
+
+# Windows
+windows/flutter/ephemeral/
+windows/build/
+windows/x64/
+
+# Web
+.dart_tool/build/
+build/web/
 
 # Firebase/Secrets
 google-services.json
@@ -36,6 +72,9 @@ firebase_app_id_file.json
 secrets.json
 config.json
 api_keys.json
+firebase-debug.log
+.firebaserc
+firebase.json
 
 # IDEs
 .idea/
@@ -43,11 +82,15 @@ api_keys.json
 *.iml
 *.iws
 *.ipr
+.project
+.classpath
+.settings/
 
 # OS
 .DS_Store
 Thumbs.db
 desktop.ini
+$RECYCLE.BIN/
 
 # Coverage
 coverage/
